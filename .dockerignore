@@ -1,0 +1,79 @@
+# Build artifacts
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Documentation files (không cần trong Docker image)
+*.md
+!README.md
+
+# PowerShell scripts (không cần trong Docker)
+*.ps1
+
+# Test files
+*.http
+*.test
+*Test*.cs
+
+# TypeScript files (frontend types - không cần trong backend Docker)
+*.ts
+AdminFrontendTypes.ts
+FrontendTypes.ts
+
+# Development files
+Properties/launchSettings.json
+appsettings.Development.json
+*.Development.json
+
+# Database migration files (sẽ chạy migrations trong runtime nếu cần)
+# Migrations/
+
+# Scripts folder
+Scripts/
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+
+# Docker files (không copy vào image, nhưng cần cho docker-compose)
+# Dockerfile*  # Comment out - cần Dockerfile để build
+docker-compose*.yml
+.dockerignore
+nginx.conf
+deploy.ps1
+run-migrations.ps1
+seed-data.ps1
+README-DEPLOY.md
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NuGet packages (sẽ restore trong build)
+packages/
+*.nupkg
+
+# JSON examples (không cần trong production)
+*_EXAMPLES.json
+

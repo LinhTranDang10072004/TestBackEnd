@@ -1,0 +1,42 @@
+services:
+  # .NET API Backend
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: batap-api
+    ports:
+      - "7086:80"  # Port chính cho API
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+      # Kết nối đến SQL Server local (host machine)
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Database=Like68DB;User Id=sa;Password=123;TrustServerCertificate=True;Encrypt=True;
+      - Jwt__Key=YourSuperSecretKeyForJWTTokenGenerationThatShouldBeAtLeast32CharactersLong
+      - Jwt__Issuer=Like68.vn
+      - Jwt__Audience=Like68.vn
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - batap-network
+
+  # Nginx for Angular Frontend
+  nginx:
+    image: nginx:alpine
+    container_name: batap-angular
+    ports:
+      - "8081:80"  # Đổi port để tránh conflict
+    volumes:
+      - ./dist/baitapfronend/browser:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - batap-network
+
+networks:
+  batap-network:
+    driver: bridge
+
